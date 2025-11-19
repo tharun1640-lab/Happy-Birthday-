@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise Carousel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .highlight-red { color: #ff4d4d; }
+    .highlight-purple { color: #b54dff; }
+
+    .carousel-container {
+      margin-top: 60px;
+      perspective: 1200px;
+    }
+
+    .carousel {
+      width: 260px;
+      height: 340px;
+      margin: auto;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+    }
+
+    .carousel img {
+      position: absolute;
+      width: 260px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    .buttons { margin-top: 20px; }
+
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      border-radius: 8px;
+      outline: none;
+      border: none;
+      margin: 0 8px;
+      cursor: pointer;
+      background: #ff2c74;
+      color: white;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+
+    #upload-area {
+      margin-top: 30px;
+    }
+
+    #shareButton {
+      margin-top: 30px;
+      background: #824dff;
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 26px;
+      font-weight: bold;
+      color: #b54dff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>
+    <span class="highlight-purple">POV:</span> When u want to give surprise to ur 
+    <span class="highlight-red">loved one ❤</span>
+  </h1>
+
+  <div class="carousel-container">
+    <div id="carousel" class="carousel"></div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevImg()">Prev</button>
+    <button onclick="nextImg()">Next</button>
+  </div>
+
+  <div id="upload-area">
+    <input type="file" id="imageUpload" accept="image/*" multiple />
+    <p>Upload your images (Minimum 6, Maximum 16)</p>
+    <input type="text" id="captionInput" placeholder="Enter caption for last uploaded image" style="margin-top:10px;padding:8px;width:260px;border-radius:8px;border:none;display:none;">
+    <button id="saveCaption" style="margin-top:10px;display:none;padding:8px 16px;border-radius:8px;border:none;background:#b54dff;color:white;font-weight:600;">Save Caption</button>
+  </div>
+
+  <button id="shareButton" onclick="saveCaption();
+
+    function saveCaption(){
+      const input=document.getElementById('captionInput');
+      if(images.length>0){ captions[images.length-1]=input.value; }
+      renderCarousel();
+    }
+
+    function sharePage()">Share This Surprise 💝</button>
+
+  <footer>
+    TAG TO UR CRUSH / GIRLFRIEND
+  </footer>
+
+  <div style="margin-top:20px;">
+    <label style="display:block;margin-bottom:6px;color:#b54dff;font-weight:600;">Export Options</label>
+    <input id="exportMessage" placeholder="Custom message for recipient (e.g. 'For you ❤️')" style="padding:8px;width:80%;border-radius:8px;border:none;margin-bottom:8px;" />
+    <br>
+    <label style="display:block;margin-top:6px;color:#b54dff;">Choose music (paste URL or leave default)</label>
+    <input id="exportMusic" placeholder="Music URL (mp3)" style="padding:8px;width:80%;border-radius:8px;border:none;margin-bottom:8px;" />
+    <br>
+    <label style="display:block;margin-top:6px;color:#b54dff;">Export extras</label>
+    <input type="checkbox" id="exportIntro" checked /> <label for="exportIntro">Tap-to-start intro screen</label><br>
+    <input type="checkbox" id="exportLoveLetter" checked /> <label for="exportLoveLetter">Animated love-letter text</label><br>
+    <input type="checkbox" id="exportEffects" checked /> <label for="exportEffects">Floating emojis / butterflies / sparkles</label><br>
+    <label style="display:block;margin-top:6px;color:#b54dff;">Theme:</label>
+    <select id="exportTheme" style="padding:8px;border-radius:8px;width:80%;">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select>
+
+    <div style="margin-top:12px;">
+      <button id="exportBtn" style="padding:12px 20px;border:none;border-radius:10px;background:#ff2c74;color:white;font-weight:600;">Select Floating Emojis:
+  <input id="emojiSelector" type="text" placeholder="e.g. ❤️✨🦋" style="padding:8px; width:100%; margin:8px 0; border-radius:8px; border:none;">
+
+  <button onclick="exportSurprise()" style="padding:12px 18px; background:#ff2c74; color:white; font-weight:700; border-radius:10px; border:none; width:100%;">Generate Shareable Surprise Page 🎁</button 🎁</button>
+      <a id="downloadLink" style="display:none;margin-top:10px;color:#b54dff;font-size:18px;text-decoration:underline;" download="surprise.html">Download Your Shareable Page</a>
+    </div>
+  </div>
+
+  <script>
+  // EXPORT SHAREABLE HTML PAGE (enhanced)
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    if(images.length < 6){ alert('Upload at least 6 images before exporting!'); return; }
+
+    const customMsg = document.getElementById('exportMessage').value || 'A special surprise for you 💝';
+    const musicUrl = document.getElementById('exportMusic').value || 'https://cdn.pixabay.com/audio/2022/03/15/audio_d4e2eab4f6.mp3';
+    const includeIntro = document.getElementById('exportIntro').checked;
+    const includeLove = document.getElementById('exportLoveLetter').checked;
+    const includeEffects = document.getElementById('exportEffects').checked;
+    const theme = document.getElementById('exportTheme').value || 'dark';
+
+    // build exported HTML
+    let exportedHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Your Surprise 💝</title>
+<style>
+  :root{ --bg:#000; --text:#fff; --accent:#ff2c74 }
+  body{ margin:0; font-family: Poppins, sans-serif; background:var(--bg); color:var(--text); text-align:center; overflow:hidden; }
+  .center{ display:flex; align-items:center; justify-content:center; height:100vh; flex-direction:column }
+  .carousel{ width:260px; height:340px; margin:40px auto; position:relative; transform-style:preserve-3d; transition:1s; }
+  .carousel img{ position:absolute; width:260px; height:340px; border-radius:20px; object-fit:cover; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
+  button{ padding:10px 18px; border:none; border-radius:8px; background:var(--accent); color:white; font-weight:600; margin:10px; }
+  .intro{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.75); z-index:1000; flex-direction:column }
+  .intro h1{ font-size:28px; margin-bottom:12px }
+  .love-letter{ font-size:20px; max-width:80%; margin:8px auto; line-height:1.3; }
+  /* typing animation */
+  .typing{ border-right: 3px solid rgba(255,255,255,0.75); white-space:nowrap; overflow:hidden; width:0; animation: typing 4s steps(40,end) forwards, blink .7s step-end infinite; }
+  @keyframes typing { from { width:0 } to { width:100% } }
+  @keyframes blink { 50% { border-color: transparent } }
+  /* floating effects */
+  .float-emoji{ position:fixed; bottom:-50px; font-size:24px; pointer-events:none; animation:floatUp 5s linear infinite }
+  @keyframes floatUp { 0%{ transform:translateY(0); opacity:1 } 100%{ transform:translateY(-120vh); opacity:0 } }
+  /* light theme */
+  .light{ --bg:#f8f8fb; --text:#111; --accent:#ff2c74 }
+</style>
+</head>
+<body class="${theme==='light' ? 'light':''}">
+`;
+
+    if(includeIntro){
+      exportedHTML += `<div id="intro" class="intro"><h1>Tap to start your surprise</h1><button id="startBtn">Tap to Start 💖</button></div>`;
+    }
+
+    exportedHTML += `<div class="center">
+  <h2>${customMsg}</h2>
+  <div id="carousel" class="carousel"></div>
+  <div>
+    <button onclick="prevImg()">Prev</button>
+    <button onclick="nextImg()">Next</button>
+  </div>
+</div>`;
+
+    if(includeLove){
+      exportedHTML += `<div style="position:fixed;left:10px;right:10px;top:10px;z-index:800"><div class=\"love-letter typing\">Dear you, every moment with you feels like the most beautiful scene — this is for you.</div></div>`;
+    }
+
+    if(includeEffects){
+      exportedHTML += `<div id="effectsHolder"></div>`;
+    }
+
+    exportedHTML += `<audio id="bgm" src="${musicUrl}" loop></audio>
+<script>
+  let images = ${JSON.stringify(images)};
+  let angle=0;
+  function render(){ const c=document.getElementById('carousel'); c.innerHTML=''; images.forEach((s,i)=>{ const img=document.createElement('img'); const theta=(360/images.length)*i; img.src=s; img.style.transform=\`rotateY(${theta}deg) translateZ(350px)\`; c.appendChild(img); }); }
+  function nextImg(){ angle -= 360/images.length; document.getElementById('carousel').style.transform = \`rotateY(${angle}deg)\`; }
+  function prevImg(){ angle += 360/images.length; document.getElementById('carousel').style.transform = \`rotateY(${angle}deg)\`; }
+  render();
+
+  function startExperience(){ const a=document.getElementById('bgm'); a.play().catch(()=>{}); const intro=document.getElementById('intro'); if(intro) intro.style.display='none'; }
+  document.addEventListener('click', ()=>{ const a=document.getElementById('bgm'); if(a && a.paused) a.play().catch(()=>{}); }, { once:true });
+  const startBtn = document.getElementById('startBtn'); if(startBtn) startBtn.addEventListener('click', startExperience);
+
+  // floating effects
+  if(${includeEffects}){
+    const holder=document.getElementById('effectsHolder');
+    const emojis=['❤️','💫','🦋','✨'];
+    function spawn(){ const e=document.createElement('div'); e.className='float-emoji'; e.style.left=Math.random()*100+'vw'; e.style.fontSize=(16+Math.random()*24)+'px'; e.innerText=emojis[Math.floor(Math.random()*emojis.length)]; holder.appendChild(e); setTimeout(()=>e.remove(),5000); }
+    setInterval(spawn,700);
+  }
+</script>
+<!-- EXPORT OPTIONS START -->
+<div id="exportOptions" style="margin-top:40px; padding:20px; background:#111; border-radius:15px; max-width:380px; margin:auto;">
+  <h2 style="margin-bottom:10px;">Export Settings ⚙️</h2>
+
+  <label>Custom Message:</label><br>
+  <input id="exportMessage" type="text" placeholder="Enter your special message" style="padding:8px; width:100%; margin:8px 0; border-radius:8px; border:none;">
+
+  <label>Background Music:</label><br>
+  <select id="musicSelect" style="padding:8px; width:100%; border-radius:8px; border:none; margin-bottom:8px;">
+    <option value="default">Default Romantic Track</option>
+    <option value="https://cdn.pixabay.com/audio/2023/02/10/audio_aabb11.mp3">Calm Piano</option>
+    <option value="https://cdn.pixabay.com/audio/2023/08/15/audio_143a2.mp3">Dreamy Ambient</option>
+    <option value="custom">Upload Custom URL</option>
+  </select>
+  <input id="customMusicInput" type="text" placeholder="Paste music URL" style="display:none; padding:8px; width:100%; border-radius:8px; margin-bottom:8px;">
+
+  <button onclick="previewIntro()" style="padding:10px 18px; background:#ff4dff; color:white; font-weight:700; border-radius:8px; border:none; width:100%; margin-bottom:8px;">Preview Intro Screen ▶️</button>
+
+  <button onclick="savePreset()" style="padding:10px 18px; background:#4d9bff; color:white; font-weight:700; border-radius:8px; border:none; width:100%; margin-bottom:8px;">Save Preset 💾</button>
+  <button onclick="loadPreset()" style="padding:10px 18px; background:#4dff79; color:white; font-weight:700; border-radius:8px; border:none; width:100%; margin-bottom:20px;">Load Preset 📂</button>
+
+  <button onclick="exportSurprise()" style="padding:12px 18px; background:#ff2c74; color:white; font-weight:700; border-radius:10px; border:none; width:100%;">Generate Shareable Surprise Page 🎁</button>
+</div>
+<!-- EXPORT OPTIONS END -->
+
+</body>
+</html>`;
+
+    const blob = new Blob([exportedHTML], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const link = document.getElementById('downloadLink');
+    link.href = url;
+    link.style.display = 'block';
+    link.textContent = 'Download Your Enhanced Surprise Page 🎀';
+
+    alert('Your enhanced shareable page is ready! Download and send it 🎁');
+  });
+  </script>
+
+</body></html>`;
+
+    const blob = new Blob([exportedHTML], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const link = document.getElementById('downloadLink');
+    link.href = url;
+    link.style.display = 'block';
+    link.textContent = 'Download Your Shareable Surprise Page 🎀';
+
+    alert('Your shareable page is ready! Download and send it to someone special 💝');
+  });
+</script>
+
+</body>
+</html>
